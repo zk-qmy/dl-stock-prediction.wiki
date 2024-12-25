@@ -156,7 +156,20 @@ print(f"Last crawl date: {last_crawl}")
 if manager.check_table_exists("crawl_metadata"):
     print("Metadata table exists.")
 ```
+## Rollback Workflow
+### Rollback within an operation group
+**1. Open a Global Connection and Transaction**
+* Use a single connection and start a transaction.
+* Pass the connection and transaction to all operations.
 
+**2. Execute Each Operation**
+* Each operation uses the shared connection and transaction.
+* If an operation fails, it raises an exception, which triggers the rollback of the global transaction.
+
+**3. Commit or Rollback**
+* If all operations succeed, commit the transaction.
+* If any operation fails, rollback the entire transaction to revert all changes made by the previous successful operations.
+### Rollback between groups
 ---
 
 ## **Conclusion**
