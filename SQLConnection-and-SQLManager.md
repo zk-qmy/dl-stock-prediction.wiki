@@ -217,6 +217,13 @@ if __name__ == "__main__":
 * If all operations succeed, commit the transaction.
 * If any operation fails, rollback the entire transaction to revert all changes made by the previous successful operations.
 ### Rollback between groups
+* Begin a separate transaction for each group.  
+* If an operation within a group fails:  
+  * Roll back only that group's transaction.   
+* Example scenario:  
+  * Group 1 succeeds: Results from Group 1 are committed.  
+  * Group 2 fails: Group 2's operations are not committed. Raise an error to stop the program.
+  * Group 3 remains unaffected.
 ---
 
 ## **Conclusion**
