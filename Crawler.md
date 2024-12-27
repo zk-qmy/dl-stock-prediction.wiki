@@ -3,6 +3,7 @@
 ## Overview
 
 The `Crawler` class is designed to crawl historical stock data for companies listed on the Vietnamese stock exchange. It retrieves stock data for a given time period and stores it in a staging table. The crawling process can start from a specific ticker symbol, and it handles date formatting, error handling, and database operations.
+
 ---
 # Table of Contents
 
